@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: yubilab-frontend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --worker-class eventlet --workers 1 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: SECRET_KEY
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: WORKER_URL
+        sync: false
+      - key: WORKER_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_DEFAULT_MODEL
+        value: openai/gpt-oss-120b
+      - key: BKASH_NUMBER
+        sync: false
+      - key: BKASH_AMOUNT
+        value: 1200
